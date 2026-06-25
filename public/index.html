@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muy Chilero — Coming Soon</title>
+  <meta name="description" content="Muy Chilero — El sabor que te hace vibrar. Coming Soon to muychilero.com">
+  <meta property="og:title" content="Muy Chilero — Coming Soon">
+  <meta property="og:description" content="El sabor que te hace vibrar 🌶️">
+  <meta property="og:url" content="https://muychilero.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      background: #080101;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70vw; height: 65vh;
+      background: radial-gradient(ellipse, rgba(200, 30, 0, 0.13) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 0, 0, 0.82) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .chamoy-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 20px;
+      background: linear-gradient(90deg,
+        #5C0000 0%, #8B0000 15%, #6B0000 30%,
+        #9A0000 50%, #7B0000 70%, #8B0000 85%, #5C0000 100%);
+      z-index: 20;
+    }
+
+    .drips-wrapper {
+      position: fixed;
+      top: 20px; left: 0; right: 0;
+      height: 220px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .main-content {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      text-align: center;
+      width: 92%;
+      max-width: 860px;
+      padding: 30px 20px;
+    }
+
+    .spice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(160, 20, 0, 0.25);
+      border: 1px solid rgba(255, 80, 0, 0.35);
+      border-radius: 30px;
+      padding: 7px 22px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgba(255, 195, 90, 0.85);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(70px, 13.5vw, 195px);
+      line-height: 0.87;
+      letter-spacing: 5px;
+      background: linear-gradient(
+        135deg,
+        #FF1B8D 0%,
+        #FF4500 30%,
+        #FFD200 55%,
+        #FF7C00 75%,
+        #FF1B8D 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-pulse 5s ease infinite;
+      filter: drop-shadow(0 0 45px rgba(255, 55, 0, 0.45));
+    }
+
+    @keyframes gradient-pulse {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tajin-line {
+      height: 5px;
+      width: 180px;
+      margin: 14px auto;
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #CC3300 0px, #CC3300 5px,
+        #FF5500 5px, #FF5500 10px,
+        #881100 10px, #881100 15px,
+        #FF3300 15px, #FF3300 20px
+      );
+      background-size: 20px 100%;
+      animation: tajin-slide 1.4s linear infinite;
+    }
+
+    @keyframes tajin-slide {
+      from { background-position: 0 0; }
+      to   { background-position: 20px 0; }
+    }
+
+    .emoji-row {
+      font-size: clamp(16px, 2.8vw, 26px);
+      letter-spacing: 10px;
+      margin: 10px 0;
+      animation: float-row 3s ease-in-out infinite;
+    }
+
+    @keyframes float-row {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-5px); }
+    }
+
+    .coming-soon-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 5vw, 68px);
+      color: #ffffff;
+      letter-spacing: 14px;
+      text-shadow: 0 0 35px rgba(255, 110, 0, 0.55);
+      margin: 6px 0;
+    }
+
+    .tagline {
+      font-size: clamp(9px, 1.8vw, 15px);
+      color: rgba(255, 205, 105, 0.78);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 12px 0 26px;
+    }
+
+    .notify-form {
+      display: flex;
+      max-width: 460px;
+      margin: 0 auto 16px;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 0 55px rgba(200, 45, 0, 0.28), 0 0 0 1px rgba(255, 80, 0, 0.28);
+    }
+
+    .notify-input {
+      flex: 1;
+      padding: 15px 22px;
+      background: rgba(12, 2, 2, 0.82);
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .notify-input::placeholder {
+      color: rgba(255, 160, 75, 0.38);
+    }
+
+    .notify-btn {
+      padding: 15px 26px;
+      background: linear-gradient(135deg, #AA0000, #FF4500);
+      border: none;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+      white-space: nowrap;
+    }
+
+    .notify-btn:hover {
+      background: linear-gradient(135deg, #FF4500, #FFD200);
+      color: #1a0000;
+    }
+
+    .notify-success {
+      display: none;
+      color: #FFD200;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 12px 0;
+      animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .footer-text {
+      font-size: 10px;
+      color: rgba(255, 90, 40, 0.35);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="chamoy-bar"></div>
+  <div class="drips-wrapper" id="dripsWrapper"></div>
+
+  <div class="main-content">
+    <div class="spice-badge">🌶️ &nbsp; muychilero.com &nbsp; 🌶️</div>
+    <div class="brand-name">MUY<br>CHILERO</div>
+    <div class="tajin-line"></div>
+    <div class="emoji-row">🍓 &nbsp; 🍉 &nbsp; 🌽 &nbsp; 🥭 &nbsp; 🍊</div>
+    <div class="coming-soon-text">COMING SOON</div>
+    <div class="tagline">El sabor que te hace vibrar</div>
+
+    <form class="notify-form" id="notifyForm">
+      <input type="email" class="notify-input" id="emailInput" placeholder="Tu correo para ser el primero..." required>
+      <button type="submit" class="notify-btn">¡Avísame!</button>
+    </form>
+    <div class="notify-success" id="notifySuccess">🌶️ ¡Gracias! Te avisamos cuando abramos.</div>
+
+    <div class="footer-text">© 2025 Muy Chilero &mdash; Todos los derechos reservados</div>
+  </div>
+
+  <script>
+  (function() {
+    const wrapper = document.getElementById('dripsWrapper');
+    const drips = [
+      { left: 2,  w: 13, spd: 0.28, max: 75,  delay: 0    },
+      { left: 7,  w: 8,  spd: 0.18, max: 48,  delay: 1800 },
+      { left: 12, w: 20, spd: 0.45, max: 148, delay: 400  },
+      { left: 18, w: 11, spd: 0.22, max: 68,  delay: 2400 },
+      { left: 24, w: 7,  spd: 0.14, max: 42,  delay: 700  },
+      { left: 30, w: 22, spd: 0.52, max: 168, delay: 150  },
+      { left: 37, w: 15, spd: 0.32, max: 108, delay: 3200 },
+      { left: 43, w: 9,  spd: 0.20, max: 58,  delay: 1100 },
+      { left: 49, w: 17, spd: 0.38, max: 118, delay: 550  },
+      { left: 56, w: 24, spd: 0.48, max: 158, delay: 90   },
+      { left: 62, w: 10, spd: 0.21, max: 62,  delay: 2900 },
+      { left: 68, w: 14, spd: 0.30, max: 88,  delay: 850  },
+      { left: 74, w: 19, spd: 0.42, max: 138, delay: 2000 },
+      { left: 80, w: 8,  spd: 0.16, max: 46,  delay: 350  },
+      { left: 86, w: 12, spd: 0.26, max: 78,  delay: 1600 },
+      { left: 92, w: 18, spd: 0.40, max: 128, delay: 1000 },
+      { left: 97, w: 9,  spd: 0.19, max: 54,  delay: 2200 },
+    ];
+    drips.forEach(({ left, w, spd, max, delay }) => {
+      const el = document.createElement('div');
+      el.style.cssText = `position:absolute;top:0;left:${left}%;width:${w}px;border-radius:0 0 50% 50%;background:linear-gradient(to bottom,#8B0000,#AA0000dd,#CC220088);`;
+      const cap = document.createElement('div');
+      const capSize = Math.round(w * 1.15);
+      cap.style.cssText = `position:absolute;bottom:-${Math.round(capSize*0.48)}px;left:50%;transform:translateX(-50%);width:${capSize}px;height:${capSize}px;border-radius:50%;background:#AA0000;`;
+      el.appendChild(cap);
+      wrapper.appendChild(el);
+      let h = 0, growing = true, pauseTick = 0;
+      const tick = () => {
+        if (growing) { h += spd; if (h >= max) { growing = false; pauseTick = 0; } }
+        else { pauseTick++; if (pauseTick > 130) { h = 0; growing = true; } }
+        el.style.height = h + 'px';
+        requestAnimationFrame(tick);
+      };
+      setTimeout(tick, delay);
+    });
+  })();
+
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const EMOJIS = ['🍓', '🍉', '🌽', '🥭', '🍊', '🌶️', '🫐'];
+
+  function rrect(cx, cy, w, h, r) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(cx-w/2, cy-h/2, w, h, r); return; }
+    const x = cx-w/2, y = cy-h/2;
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); ctx.closePath();
+  }
+
+  class Particle {
+    constructor(startY) { this.spawn(startY); }
+    spawn(startY) {
+      this.x = Math.random() * canvas.width;
+      this.y = startY !== undefined ? startY : -40 - Math.random() * 120;
+      const roll = Math.random();
+      if (roll < 0.28) {
+        this.kind='tajin'; this.w=Math.random()*5+1.5; this.h=this.w*0.35;
+        this.hue=8+Math.random()*22; this.lit=38+Math.random()*22;
+        this.vy=Math.random()*1.3+0.4; this.vx=(Math.random()-0.5)*1.6;
+        this.angle=Math.random()*Math.PI*2; this.va=(Math.random()-0.5)*0.13;
+        this.alpha=0.65+Math.random()*0.35;
+      } else if (roll < 0.46) {
+        this.kind='chamoy'; this.r=Math.random()*7+3;
+        this.vy=Math.random()*2.2+0.8; this.vx=(Math.random()-0.5)*0.9;
+        this.alpha=0.45+Math.random()*0.45;
+      } else if (roll < 0.65) {
+        this.kind='kernel';
+        this.color=['#FFD700','#FFC800','#FFDA20','#E8B800'][Math.floor(Math.random()*4)];
+        this.w=Math.random()*7+4; this.h=this.w*1.45;
+        this.vy=Math.random()*1.5+0.5; this.vx=(Math.random()-0.5)*1.1;
+        this.angle=Math.random()*Math.PI*2; this.va=(Math.random()-0.5)*0.07;
+        this.alpha=0.70+Math.random()*0.30;
+      } else if (roll < 0.82) {
+        this.kind='chunk';
+        const opts=[{c:'#FF2255',s:'#FF6688'},{c:'#FF5070',s:'#FF9090'},{c:'#FFA500',s:'#FFCC66'},{c:'#FF6030',s:'#FF9966'},{c:'#FFD700',s:'#FFF080'}];
+        const p=opts[Math.floor(Math.random()*opts.length)];
+        this.color=p.c; this.shine=p.s; this.size=Math.random()*11+5;
+        this.vy=Math.random()*1.5+0.5; this.vx=(Math.random()-0.5)*1.2;
+        this.angle=Math.random()*Math.PI*2; this.va=(Math.random()-0.5)*0.045;
+        this.alpha=0.60+Math.random()*0.40;
+      } else {
+        this.kind='emoji'; this.emoji=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+        this.size=Math.random()*30+18; this.vy=Math.random()*0.55+0.18;
+        this.vx=(Math.random()-0.5)*0.45; this.angle=(Math.random()-0.5)*0.7;
+        this.va=(Math.random()-0.5)*0.016; this.wobble=Math.random()*Math.PI*2;
+        this.wobbleSpeed=Math.random()*0.026+0.01; this.alpha=0.22+Math.random()*0.32;
+      }
+    }
+    update() {
+      this.y+=this.vy; this.x+=this.vx;
+      if(this.angle!==undefined) this.angle+=this.va;
+      if(this.wobble!==undefined){ this.wobble+=this.wobbleSpeed; this.x+=Math.sin(this.wobble)*0.45; }
+      if(this.y>canvas.height+70||this.x<-90||this.x>canvas.width+90) this.spawn();
+    }
+    draw() {
+      ctx.save(); ctx.globalAlpha=this.alpha; ctx.translate(this.x,this.y);
+      if(this.kind==='tajin'){
+        ctx.rotate(this.angle); ctx.fillStyle=`hsl(${this.hue},90%,${this.lit}%)`;
+        ctx.beginPath(); ctx.ellipse(0,0,this.w,this.h,0,0,Math.PI*2); ctx.fill();
+      } else if(this.kind==='chamoy'){
+        const g=ctx.createRadialGradient(0,-this.r*0.2,0,0,0,this.r);
+        g.addColorStop(0,'#DD1100'); g.addColorStop(0.65,'#AA0000'); g.addColorStop(1,'#550000');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,this.r,0,Math.PI*2); ctx.fill();
+      } else if(this.kind==='kernel'){
+        ctx.rotate(this.angle); ctx.fillStyle=this.color;
+        rrect(0,0,this.w,this.h,this.w*0.32); ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,0.32)'; ctx.beginPath();
+        ctx.ellipse(-this.w*0.12,-this.h*0.22,this.w*0.22,this.h*0.1,-0.4,0,Math.PI*2); ctx.fill();
+      } else if(this.kind==='chunk'){
+        ctx.rotate(this.angle); const s=this.size;
+        ctx.fillStyle=this.color; rrect(0,0,s,s,s*0.28); ctx.fill();
+        ctx.fillStyle=this.shine; ctx.globalAlpha=this.alpha*0.45;
+        ctx.beginPath(); ctx.ellipse(-s*0.15,-s*0.2,s*0.24,s*0.11,-0.5,0,Math.PI*2); ctx.fill();
+      } else if(this.kind==='emoji'){
+        ctx.rotate(this.angle); ctx.font=`${this.size}px serif`;
+        ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(this.emoji,0,0);
+      }
+      ctx.restore();
+    }
+  }
+
+  const particles = Array.from({length:130}, ()=> new Particle(Math.random()*canvas.height));
+  function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(loop); }
+  loop();
+
+  document.getElementById('notifyForm').addEventListener('submit', function(e){
+    e.preventDefault(); this.style.display='none';
+    document.getElementById('notifySuccess').style.display='block';
+  });
+  </script>
+</body>
+</html>
